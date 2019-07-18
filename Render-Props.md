@@ -8,17 +8,18 @@ import CounterButton from './CounterButton';
 import CounterHover from './CounterHover';
 import WithRenderProps from './WithRenderProps';
 
+
 class Counter extends Component {
 
   render() {
     return (     
         <>
-        	<WithRenderProps 
-        		render={(counter, counterHandler) => <CounterButton counter={counter} counterHandler={counterHandler} /> }
-        	/>
-          <WithRenderProps 
-        		render={(counter, counterHandler) => <CounterHover counter={counter} counterHandler={counterHandler} /> }
-        	/>
+        <WithRenderProps 
+          render={(counter, counterHandler) => <CounterButton counter={counter} counterHandler=counterHandler} />}
+        />
+        <WithRenderProps 
+         render={(counter, counterHandler) => <CounterHover counter={counter} counterHandler={counterHandler} />}
+        />
         </>      
     );
   }
