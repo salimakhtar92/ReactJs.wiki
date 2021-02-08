@@ -33,5 +33,39 @@ class Validation {
   }
 }
 
-export default Validation;
+export default Validator;
+```
+### Initialion of validator class
+
+```
+const validationRules = [
+  {
+    field: 'firstName',
+    method: (value) => Boolean(value),
+    validWhen: true,
+    message: 'Please enter the First Name'
+  },
+  {
+    field: 'firstName',
+    method: (value) => value.length > 4,
+    validWhen: true,
+    message: 'First Name should be contain atleast 5 char'
+  },
+  {
+    field: 'lastName',
+    method: (value) => Boolean(value),
+    validWhen: true,
+    message: 'Please enter the Last Name'
+  }
+];
+
+const validator = new Validation(validationRules);
+
+const validationState = {
+    firstName: '',
+    lastName: ''
+  }
+
+const validation = validator.validate(validationState);
+
 ```
