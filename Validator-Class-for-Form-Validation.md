@@ -35,7 +35,7 @@ class Validation {
 
 export default Validator;
 ```
-### Initialion of validator class
+### Initialisation of validator class
 
 ```
 const validationRules = [
