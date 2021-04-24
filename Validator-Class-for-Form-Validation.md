@@ -33,7 +33,7 @@ class Validation {
   }
 }
 
-export default Validator;
+export default Validation;
 ```
 ### Initialisation of validator class
 
