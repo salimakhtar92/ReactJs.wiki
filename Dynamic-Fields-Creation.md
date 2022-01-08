@@ -30,7 +30,7 @@ class Validator {
   }
 
   validate = (state) => {
-    const vRules = ceateValidationRules();
+    const vRules = this.validationRules;
     const validations = this.valid(vRules);
     vRules.forEach(rule => {
       const fieldValue = state[rule.fieldName];
