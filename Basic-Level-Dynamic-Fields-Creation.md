@@ -31,10 +31,8 @@ class Validator {
   }
 
   validate = (state) => {
-    console.log('state->>', state);
-    let vRules = this.validationRules;
+      let vRules = this.validationRules;
       let validations = this.valid(vRules);
-      console.log('validations->',validations)
       const keys = Object.keys(state);
     if(keys.length > 1) {
       vRules.forEach(rule => {
