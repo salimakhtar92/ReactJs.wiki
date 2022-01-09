@@ -1,6 +1,7 @@
 # Dynamic Fields Creation with Validation rules from a JSON file
 
 ```
+
 import React, {useState} from 'react';
 
 const FIELDS = [
@@ -30,15 +31,26 @@ class Validator {
   }
 
   validate = (state) => {
-    const vRules = this.validationRules;
-    const validations = this.valid(vRules);
-    vRules.forEach(rule => {
-      const fieldValue = state[rule.fieldName];
-      if(!fieldValue) {
-        this.inValid(validations, rule);
-      }
-    });
-  
+    console.log('state->>', state);
+    let vRules = this.validationRules;
+      let validations = this.valid(vRules);
+      console.log('validations->',validations)
+      const keys = Object.keys(state);
+    if(keys.length > 1) {
+      vRules.forEach(rule => {
+        const fieldValue = state[rule.fieldName];
+        if(!fieldValue) {
+          this.inValid(validations, rule);
+        }
+      });
+    } else {
+      const key = keys[0];
+      vRules = vRules.filter(field => field.fieldName === key);
+      const fieldValue = state[key];
+        if(!fieldValue) {
+          this.inValid(validations, vRules[0]);
+        }
+    }
     return validations
   }
   valid = (rules) => {
@@ -52,7 +64,6 @@ class Validator {
   inValid = (validations, rule) => {
     validations.isValid = false;
     validations[rule.fieldName] = {isInvalid: true, message: rule.message};
-    // return validations;
   }
 }
 
@@ -78,8 +89,15 @@ export default function App() {
   }
 
   const onSubmitHandler = () => {
-    const validations = validator.validate(requestObject);
+    const requestParams = {
+          fieldName: '',
+          lastName : '',
+          age: '',
+      ...requestObject
+    }
+    const validations = validator.validate(requestParams);
     setValidations(validations);
+    setRequestObject(requestParams)
   }
   console.log(validations)
   return (
@@ -97,7 +115,7 @@ export default function App() {
               value={requestObject[field.fieldName]}
               onChange={onChangeHandler}
             />
-            {validations[field.fieldName] && (
+            {validations[field.fieldName] && validations[field.fieldName].isInvalid && (
               <p>{validations[field.fieldName].message}</p>
             )}
           </div>
@@ -107,4 +125,5 @@ export default function App() {
     </div>
   );
 }
+
 ```
