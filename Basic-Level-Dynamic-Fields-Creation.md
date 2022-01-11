@@ -43,7 +43,7 @@ class Validator {
   validate = (state) => {
     let rulesList = [];
     const keys = Object.keys(state);
-    if (keys.length <= 2) {
+    if (keys.length === 1) {
       const key = keys[0];
       rulesList = this.validationRules.filter(
         (field) => field.fieldName === key
