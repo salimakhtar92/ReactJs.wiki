@@ -2,43 +2,56 @@ Create JSON file like ```mock-data.jsons```
 ```
 {
   "name": "root",
-  "isFolder": true,
   "items": [
     {
       "name": "src",
-      "isFolder": true,
       "items": [
         {
           "name": "components",
-          "isFolder": true,
+
           "items": [
             {
-              "name": "comp1",
-              "isFolder": false
+              "name": "login",
+              "items": [
+                {
+                  "name": "login.js"
+                },
+                {
+                  "name": "login.css"
+                }
+              ]
             },
             {
-              "name": "comp2",
-              "isFolder": false
+              "name": "list",
+              "items": [
+                {
+                  "name": "list.js"
+                },
+                {
+                  "name": "list.css"
+                }
+              ]
             }
           ]
         },
         {
-          "name": "containers",
-          "isFolder": false
+          "name": "containers"
         },
         {
-          "name": "services",
-          "isFolder": false
+          "name": "services"
         }
       ]
     },
     {
       "name": "public",
-      "isFolder": false
+      "items": [
+        {
+          "name": "index.html"
+        }
+      ]
     }
   ]
 }
-
 ```
 Create ```folder.js``` file
 ```
@@ -47,7 +60,7 @@ import React, { useState } from "react";
 export default function Folder({ mockData }) {
   console.log(mockData);
   const [expand, setExpand] = useState(false);
-  if (mockData.isFolder) {
+  if (mockData.items) {
     return (
       <div className="App">
         <h4 onClick={() => setExpand(!expand)}>{mockData.name}</h4>
@@ -84,9 +97,14 @@ Output:
 root
   src
      components
-        comp1
-        comp2
+        login
+           login.js
+           login.css
+        list
+           list.js
+           list.css
      containers
      services
   public
+      index.html
 ```
