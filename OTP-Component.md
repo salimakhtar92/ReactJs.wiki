@@ -44,5 +44,8 @@ const OtpLogin = ({ length = 4 }) => {
 
 export default OtpLogin;
 ```
+
+**Output**
+
 <img width="375" alt="Screenshot 2024-01-15 at 5 53 03 PM" src="https://github.com/salimakhtar92/ReactJs/assets/42136495/db42e218-301d-4da7-84d0-94d38096c72c">
 
