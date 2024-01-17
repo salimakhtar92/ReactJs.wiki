@@ -1,5 +1,5 @@
 
-### This is custom hook file ```custom-use-effect.js```
+### Create a custom hook file ```custom-use-effect.js```
 
 ```
 import { useRef } from "react";
