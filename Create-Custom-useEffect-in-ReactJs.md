@@ -59,7 +59,7 @@ export default function App() {
     return () => {
       console.log("code cleaned up done...");
     };
-  }, []);
+  }, [count]);
 
   return (
     <div className="App">
