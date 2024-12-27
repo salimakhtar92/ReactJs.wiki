@@ -1,3 +1,4 @@
+```
 import validator from 'validator';
 import {
   OFFICE,
@@ -278,3 +279,5 @@ class FormValidator {
 }
 
 export default FormValidator;
+
+```
